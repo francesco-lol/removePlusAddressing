@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <script>
+            do
+            {
+                var email = prompt("enter email: ");
+
+                if(emailStructureValidation(email))
+                {
+                    alert("email:" + removePlusAddressing(email));
+                }
+
+                else
+                {
+                    alert("email not valid");
+                }
+            }while(true);
+
+            //function
+            function emailStructureValidation(email) //this function checks that the structure of an email is valid, using a regEx
+            {
+                const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                return emailRegEx.test(email); //return true if the structure is valid; false if it is not
+            }
+
+            function removePlusAddressing(email) //this function remove + addressing from email
+            {
+                var localPart = email.split("@")[0];  //splits the email into local and domain parts (adds the @ to the domain because split() removes it)
+                var domainPart = "@" + email.split("@")[1];
+
+                var arrLocalPart = Array.from(localPart); //each character of the local part becomes an element of an array
+                var isPlusPresent; //variable for controlling the presence of the +
+
+                for(let i = 0;i < arrLocalPart.length;i++) 
+                {
+                    if(arrLocalPart[i] == "+")
+                    {
+                        isPlusPresent = true;
+                    }
+                }
+
+                /*If the + is present, it removes the + via split() and returns 
+                the email without the +, recomposing it with the domain part; 
+                if it is not present, it simply returns the email*/
+                if(isPlusPresent == true)
+                {
+                    var clearedLocalPart = localPart.split('+')[0];
+                    return clearedLocalPart + domainPart;
+                }   
+                
+                else
+                {
+                    return email;
+                }
+
+            }
+        </script>
+    </head>
+</html>
